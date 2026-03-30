@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Light mode (not used — app is always dark) */
+    --background: 1 0 0;
+    --foreground: 0.145 0 0;
+    --card: 1 0 0;
+    --card-foreground: 0.145 0 0;
+    --popover: 1 0 0;
+    --popover-foreground: 0.145 0 0;
+    --primary: 0.205 0 0;
+    --primary-foreground: 0.985 0 0;
+    --secondary: 0.97 0 0;
+    --secondary-foreground: 0.205 0 0;
+    --muted: 0.97 0 0;
+    --muted-foreground: 0.556 0 0;
+    --accent: 0.97 0 0;
+    --accent-foreground: 0.205 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.922 0 0;
+    --input: 0.922 0 0;
+    --ring: 0.708 0 0;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.205 0 0;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+  }
+
+  .dark {
+    /* ── Bold Dark Editorial Palette ── */
+
+    /* Near-pure black with subtle teal undertone */
+    --background: 0.08 0.02 240;
+    /* Near-white primary text */
+    --foreground: 0.97 0.01 240;
+
+    /* Almost-black dark cards */
+    --card: 0.11 0.025 240;
+    --card-foreground: 0.97 0.01 240;
+
+    /* Slightly elevated popover */
+    --popover: 0.14 0.03 240;
+    --popover-foreground: 0.97 0.01 240;
+
+    /* Electric teal as primary */
+    --primary: 0.82 0.16 192;
+    --primary-foreground: 0.06 0.02 240;
+
+    /* Subtle elevated secondary */
+    --secondary: 0.16 0.035 240;
+    --secondary-foreground: 0.97 0.01 240;
+
+    /* Muted surfaces */
+    --muted: 0.14 0.03 240;
+    --muted-foreground: 0.52 0.04 240;
+
+    /* Accent = vivid amber-orange */
+    --accent: 0.78 0.18 55;
+    --accent-foreground: 0.06 0.02 240;
+
+    /* Destructive */
+    --destructive: 0.63 0.23 25;
+    --destructive-foreground: 0.97 0.01 240;
+
+    /* Sharp teal borders */
+    --border: 0.22 0.06 192;
+    --input: 0.16 0.035 240;
+    --ring: 0.82 0.16 192;
+
+    /* Charts */
+    --chart-1: 0.82 0.16 192;
+    --chart-2: 0.78 0.18 55;
+    --chart-3: 0.75 0.2 320;
+    --chart-4: 0.8 0.15 160;
+    --chart-5: 0.7 0.18 280;
+
+    /* Sidebar matches card */
+    --sidebar: 0.11 0.025 240;
+    --sidebar-foreground: 0.97 0.01 240;
+    --sidebar-primary: 0.82 0.16 192;
+    --sidebar-primary-foreground: 0.06 0.02 240;
+    --sidebar-accent: 0.16 0.035 240;
+    --sidebar-accent-foreground: 0.97 0.01 240;
+    --sidebar-border: 0.22 0.06 192;
+    --sidebar-ring: 0.82 0.16 192;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "DM Sans", system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-display {
+    font-family: "Space Grotesk", system-ui, sans-serif;
+  }
+}
+
+/* ── Custom Animations ── */
+@keyframes pulse-ring {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes pulse-slow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes glow-teal {
+  0%,
+  100% {
+    text-shadow: 0 0 8px oklch(0.82 0.16 192 / 0.4);
+  }
+  50% {
+    text-shadow: 0 0 20px oklch(0.82 0.16 192 / 0.8), 0 0 40px
+      oklch(0.82 0.16 192 / 0.3);
+  }
+}
+
+@keyframes glow-orange {
+  0%,
+  100% {
+    text-shadow: 0 0 8px oklch(0.78 0.18 55 / 0.4);
+  }
+  50% {
+    text-shadow: 0 0 20px oklch(0.78 0.18 55 / 0.8), 0 0 40px
+      oklch(0.78 0.18 55 / 0.3);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s ease-in-out infinite;
+}
+
+.animate-glow-teal {
+  animation: glow-teal 2.5s ease-in-out infinite;
+}
+
+.animate-glow-orange {
+  animation: glow-orange 2.5s ease-in-out infinite;
+}
+
+/* ── Card Glass Style ── */
+.card-glass {
+  background: linear-gradient(
+    160deg,
+    oklch(0.13 0.03 240) 0%,
+    oklch(0.1 0.025 240) 100%
+  );
+  border: 1px solid oklch(0.22 0.06 192);
+  border-top: 1px solid oklch(0.35 0.08 192);
+  border-radius: 16px;
+  transition: box-shadow 0.2s ease;
+}
+
+.card-glass:hover {
+  box-shadow: 0 0 0 1px oklch(0.82 0.16 192 / 0.15), 0 8px 32px
+    oklch(0 0 0 / 0.4);
+}
+
+/* ── Button Glow ── */
+.btn-orange-glow {
+  box-shadow: 0 4px 20px oklch(0.78 0.18 55 / 0.4);
+  transition: box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+.btn-orange-glow:hover {
+  box-shadow: 0 6px 28px oklch(0.78 0.18 55 / 0.55);
+  transform: translateY(-1px);
+}
+
+.btn-orange-glow:active {
+  box-shadow: 0 2px 8px oklch(0.78 0.18 55 / 0.3);
+  transform: translateY(1px);
+}
+
+.btn-teal-glow {
+  box-shadow: 0 4px 20px oklch(0.82 0.16 192 / 0.35);
+  transition: box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+.btn-teal-glow:hover {
+  box-shadow: 0 6px 28px oklch(0.82 0.16 192 / 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-teal-glow:active {
+  box-shadow: 0 2px 8px oklch(0.82 0.16 192 / 0.25);
+  transform: translateY(1px);
+}
